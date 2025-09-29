@@ -1,8 +1,8 @@
 package com.hypergrid.controller;
 
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import com.hypergrid.model.Vendor;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/smaple")
@@ -13,4 +13,7 @@ public class sampleController
     {
         return "Welcome To Agri Tech";
     }
+
+
+
 }

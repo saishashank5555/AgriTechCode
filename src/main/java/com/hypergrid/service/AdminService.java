@@ -1,4 +1,9 @@
 package com.hypergrid.service;
 
-public interface AdminService {
+import com.hypergrid.dto.registerdto.AdminRegisterRequest;
+import com.hypergrid.model.Admin;
+
+public interface AdminService
+{
+    public Admin registerAdmin(AdminRegisterRequest adminRegisterRequest);
 }

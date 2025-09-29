@@ -1,64 +1,62 @@
 package com.hypergrid.model;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
+import lombok.EqualsAndHashCode;
+
+import java.io.Serializable;
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity
 @Table(name = "vendors")
-public class Vendor {
+@JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
+public class Vendor implements Serializable {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "vendor_id")
+    @EqualsAndHashCode.Include
     private Long vendorId;
 
     @Column(name = "business_name")
     private String businessName;
 
     @Column(name = "business_type")
-    private String businessType;  // dealer / distributor / manufacturer
+    private String businessType;
 
     @Column(name = "registration_number")
-    private String registrationNumber; // Govt Registration / License No.
+    private String registrationNumber;
 
-    @Column(name = "certifications")
-    private String certifications; // Organic, Fair Trade, etc.
-
+    private String certifications;
     @Column(name = "gst_number")
     private String gstNumber;
-
     @Column(name = "bank_details")
     private String bankDetails;
-
     @Column(name = "warehouse_facilities")
-    private String warehouseFacilities;  // optional
-
+    private String warehouseFacilities;
     @Column(name = "delivery_tieups")
-    private String deliveryTieUps;  // optional
+    private String deliveryTieUps;
 
-    @OneToOne
-    @JoinColumn(name = "common_id", referencedColumnName = "common_id")
+//    private LocalDateTime createdAt;
+//    private LocalDateTime updatedAt;
+    private Boolean isActive;
+
+    @OneToOne(fetch = FetchType.LAZY, cascade = CascadeType.PERSIST)
+    @JoinColumn(name = "common_id", referencedColumnName = "common_id", unique = true)
     private CommonDetails commonDetails;
 
-    @OneToOne
+    @OneToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "address_id", referencedColumnName = "address_id")
     private Address address;
 
-    public Vendor() {
-    }
 
-    public Vendor(Long vendorId, String businessName, String businessType, String registrationNumber, String certifications, String gstNumber, String bankDetails, String warehouseFacilities, String deliveryTieUps, CommonDetails commonDetails, Address address) {
-        this.vendorId = vendorId;
-        this.businessName = businessName;
-        this.businessType = businessType;
-        this.registrationNumber = registrationNumber;
-        this.certifications = certifications;
-        this.gstNumber = gstNumber;
-        this.bankDetails = bankDetails;
-        this.warehouseFacilities = warehouseFacilities;
-        this.deliveryTieUps = deliveryTieUps;
-        this.commonDetails = commonDetails;
-        this.address = address;
+    @OneToMany(mappedBy = "vendor", cascade = CascadeType.ALL, orphanRemoval = true)
+    @JsonManagedReference
+    private List<Product> products = new ArrayList<>();
+    public Vendor() {
     }
 
     public Long getVendorId() {
@@ -133,6 +131,14 @@ public class Vendor {
         this.deliveryTieUps = deliveryTieUps;
     }
 
+    public Boolean getActive() {
+        return isActive;
+    }
+
+    public void setActive(Boolean active) {
+        isActive = active;
+    }
+
     public CommonDetails getCommonDetails() {
         return commonDetails;
     }
@@ -149,6 +155,14 @@ public class Vendor {
         this.address = address;
     }
 
+    public List<Product> getProducts() {
+        return products;
+    }
+
+    public void setProducts(List<Product> products) {
+        this.products = products;
+    }
+
     @Override
     public String toString() {
         return "Vendor{" +
@@ -161,8 +175,10 @@ public class Vendor {
                 ", bankDetails='" + bankDetails + '\'' +
                 ", warehouseFacilities='" + warehouseFacilities + '\'' +
                 ", deliveryTieUps='" + deliveryTieUps + '\'' +
+                ", isActive=" + isActive +
                 ", commonDetails=" + commonDetails +
                 ", address=" + address +
+                ", products=" + products +
                 '}';
     }
 }

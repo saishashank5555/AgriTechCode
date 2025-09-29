@@ -7,7 +7,6 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 public class AgriTechApplication {
 
 	public static void main(String[] args) {
-
 		SpringApplication.run(AgriTechApplication.class, args);
 		System.out.println("Agri Tech Project Running...");
 	}

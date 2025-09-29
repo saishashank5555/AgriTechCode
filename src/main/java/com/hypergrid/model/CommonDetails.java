@@ -1,5 +1,7 @@
 package com.hypergrid.model;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -9,11 +11,13 @@ import java.util.List;
 
 @Entity
 @Table(name = "commonusers")
+@JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
 public class CommonDetails {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "common_id")
+    @EqualsAndHashCode.Include
     private Long commonId;
 
     private String firstName;
@@ -162,6 +166,7 @@ public class CommonDetails {
     public void setRole(Role role) {
         this.role = role;
     }
+
 
     @Override
     public String toString() {

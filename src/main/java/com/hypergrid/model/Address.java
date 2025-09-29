@@ -1,15 +1,21 @@
 package com.hypergrid.model;
 
+import com.fasterxml.jackson.annotation.JsonBackReference;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import jakarta.persistence.*;
+import lombok.EqualsAndHashCode;
+
 import java.time.LocalDateTime;
 
 @Entity
 @Table(name = "addresses")
+@JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
 public class Address {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "address_id")
+    @EqualsAndHashCode.Include
     private Long addressId;
 
     private String line1;
@@ -20,6 +26,14 @@ public class Address {
     private Boolean isPrimary;
     private String addressType;
     private String landmark;
+
+    private LocalDateTime createdAt;
+    private LocalDateTime updatedAt;
+
+//    @ManyToOne(fetch = FetchType.LAZY)
+//    @JoinColumn(name = "common_id")
+//    @JsonBackReference
+//    private CommonDetails common;
 
     public Address() {
     }
@@ -96,6 +110,24 @@ public class Address {
         this.landmark = landmark;
     }
 
+    public LocalDateTime getCreatedAt() {
+        return createdAt;
+    }
+
+    public void setCreatedAt(LocalDateTime createdAt) {
+        this.createdAt = createdAt;
+    }
+
+    public LocalDateTime getUpdatedAt() {
+        return updatedAt;
+    }
+
+    public void setUpdatedAt(LocalDateTime updatedAt) {
+        this.updatedAt = updatedAt;
+    }
+
+
+
     @Override
     public String toString() {
         return "Address{" +
@@ -108,6 +140,8 @@ public class Address {
                 ", isPrimary=" + isPrimary +
                 ", addressType='" + addressType + '\'' +
                 ", landmark='" + landmark + '\'' +
+                ", createdAt=" + createdAt +
+                ", updatedAt=" + updatedAt +
                 '}';
     }
 }

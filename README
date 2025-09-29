@@ -1,0 +1,25 @@
+http://localhost:8080/admin/adminRegister postApi
+
+  {
+    "firstName": "admin3",
+    "lastName": "admin3",
+    "email": "admin3@example.com",
+    "mobile": "9876543210",
+    "password": "1234",
+    "preferredLanguage": "English",
+    "role": "ROLE_ADMIN",
+    "line1": "123 Main Street",
+    "village": "GreenVillage",
+    "district": "warangal",
+    "state": "Telangana",
+    "pincode": "500001",
+    "isPrimary": true,
+    "addressType": "Office",
+    "landmark": "Near City Center Mall",
+    "assignedRegion": "South Zone",
+    "accessLevel": "HIGH",
+    "permissions": "READ,WRITE,DELETE",
+    "department": "Operations",
+    "region": "Telangana"
+  }
+

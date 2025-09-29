@@ -1,6 +1,8 @@
 package com.hypergrid.model;
 
 import jakarta.persistence.*;
+import lombok.EqualsAndHashCode;
+
 import java.time.LocalDateTime;
 
 @Entity
@@ -10,6 +12,7 @@ public class Admin {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "admin_id")
+    @EqualsAndHashCode.Include
     private Long adminId;
 
     @Column(name = "assigned_region")
@@ -18,30 +21,24 @@ public class Admin {
     @Column(name = "access_level")
     private String accessLevel;
 
-    @Column(name = "permissions")
     private String permissions;
-
-    @Column(name = "department")
     private String department;
-
-    @Column(name = "region")
     private String region;
-
-    @Column(name = "status")
     private String status;
 
-
-    @OneToOne
-    @JoinColumn(name = "common_id", referencedColumnName = "common_id")
+    // ensure uniqueness if you want one CommonDetails per Admin at DB level
+    @OneToOne(fetch = FetchType.LAZY, cascade = CascadeType.PERSIST)
+    @JoinColumn(name = "common_id", referencedColumnName = "common_id", unique = true)
     private CommonDetails commonDetails;
 
-    @OneToOne
+    @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "address_id", referencedColumnName = "address_id")
     private Address address;
 
+
+
     public Admin() {
     }
-
     public Long getAdminId() {
         return adminId;
     }
@@ -97,6 +94,7 @@ public class Admin {
     public void setStatus(String status) {
         this.status = status;
     }
+
 
     public CommonDetails getCommonDetails() {
         return commonDetails;
