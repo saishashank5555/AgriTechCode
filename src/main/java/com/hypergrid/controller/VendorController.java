@@ -16,6 +16,8 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 @RestController
 @RequestMapping("/vendor")
 public class VendorController {
@@ -47,4 +49,41 @@ public class VendorController {
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
         }
     }
+
+    @GetMapping("/selectVendorById/{vendorId}")
+    public ResponseEntity<Vendor> getVebdorBtId(@PathVariable Long vendorId)
+    {
+        logger.info("Received request to fetch vendor by ID: {}", vendorId);
+        try {
+            Vendor vendor = vendorService.getVendorById(vendorId);
+            if (vendor != null) {
+                logger.info("Vendor found: {}", vendor);
+                return ResponseEntity.status(HttpStatus.OK).body(vendor);
+            } else {
+                logger.warn("Vendor not found with ID: {}", vendorId);
+                return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
+            }
+        } catch (Exception e) {
+            logger.error("Error while fetching vendor by ID: {}", e.getMessage(), e);
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
+        }
+    }
+
+    @GetMapping("/selectAllVendors")
+    public  ResponseEntity<List<Vendor>> getAllVendors()
+    {
+        logger.info("Received request to fetch all vendors");
+        try {
+            // Assuming vendorService has a method to fetch all vendors
+           List<Vendor> allVendors = vendorService.getAllVendors();
+            logger.info("Fetched {} vendors", allVendors.size());
+            return ResponseEntity.status(HttpStatus.OK).body(allVendors);
+        } catch (Exception e) {
+            logger.error("Error while fetching all vendors: {}", e.getMessage(), e);
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
+        }
+    }
+
+
+
 }

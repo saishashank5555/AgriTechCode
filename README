@@ -1,5 +1,6 @@
-http://localhost:8080/admin/adminRegister (postApi)
 
+ http://localhost:8080/admin/adminRegister (POST)
+***************************************************
 input:-
   {
     "firstName": "admin3",
@@ -64,9 +65,10 @@ input:-
     }
 
 
- Vendor Api's
+ ====================== Vendor Api's =======================
 
- http://localhost:8080/vendor/register  (post)
+ http://localhost:8080/vendor/register  (POST)
+***********************************************
 
  input:-
 
@@ -142,9 +144,272 @@ outPut:-
     "active": true
 }
 
-Product App's
+http://localhost:8080/vendor/selectAllVendors (GET)
+***************************************************
 
-http://localhost:8080/vendor/product/addProduct (Post)
+[
+    {
+        "vendorId": 1,
+        "businessName": "GreenHarvest Agro",
+        "businessType": "Distributor",
+        "registrationNumber": "REG123456",
+        "certifications": "Organic, FairTrade",
+        "gstNumber": "29ABCDE1234F1Z5",
+        "bankDetails": "SBI Bank, A/C: 1234567890, IFSC: SBIN0001234",
+        "warehouseFacilities": "Cold storage, dry storage",
+        "deliveryTieUps": "Local transporters",
+        "commonDetails": {
+            "commonId": 4,
+            "firstName": "vendor1",
+            "lastName": "vendor1",
+            "email": "vandor1@example.com",
+            "mobile": "9876543210",
+            "password": "1234",
+            "status": null,
+            "preferredLanguage": "English",
+            "createdAt": "2025-09-19T11:48:02.128918",
+            "updatedAt": "2025-09-19T11:48:02.128918",
+            "lastLogin": null,
+            "role": "ROLE_VENDOR",
+            "active": true,
+            "deleted": false
+        },
+        "address": {
+            "addressId": 4,
+            "line1": "456 Market Road",
+            "village": "AgriVillage",
+            "district": "Krishna",
+            "state": "Andhra Pradesh",
+            "pincode": "520001",
+            "addressType": "Business",
+            "landmark": "Near Grain Market",
+            "createdAt": "2025-09-19T11:48:02.153078",
+            "updatedAt": null,
+            "primary": null
+        },
+        "products": [
+            {
+                "productId": 5,
+                "productName": "Organic Basmati Rice",
+                "description": "High-quality organic basmati rice sourced from local farms.",
+                "category": "Grains",
+                "price": 120.5,
+                "stock": 500,
+                "unit": "kg",
+                "discount": 10.0,
+                "skuCode": "RICE-ORG-001",
+                "imageUrl1": "https://example.com/images/rice1.jpg",
+                "imageUrl2": "https://example.com/images/rice2.jpg",
+                "imageUrl3": "https://example.com/images/rice3.jpg",
+                "status": "ACTIVE",
+                "createdAt": "2025-09-19T12:15:49.712468",
+                "updatedAt": "2025-09-19T12:15:49.712468",
+                "updatedById": 1,
+                "organic": null
+            }
+        ],
+        "active": true
+    },
+    {
+        "vendorId": 2,
+        "businessName": "GreenHarvest Agro",
+        "businessType": "Distributor",
+        "registrationNumber": "REG123456",
+        "certifications": "Organic, FairTrade",
+        "gstNumber": "29ABCDE1234F1Z5",
+        "bankDetails": "SBI Bank, A/C: 1234567890, IFSC: SBIN0001234",
+        "warehouseFacilities": "Cold storage, dry storage",
+        "deliveryTieUps": "Local transporters",
+        "commonDetails": {
+            "commonId": 5,
+            "firstName": "vendor2",
+            "lastName": "vendor2",
+            "email": "vandor2@example.com",
+            "mobile": "9876543210",
+            "password": "1234",
+            "status": null,
+            "preferredLanguage": "English",
+            "createdAt": "2025-09-19T11:48:13.722399",
+            "updatedAt": "2025-09-19T11:48:13.722399",
+            "lastLogin": null,
+            "role": "ROLE_VENDOR",
+            "active": true,
+            "deleted": false
+        },
+        "address": {
+            "addressId": 5,
+            "line1": "456 Market Road",
+            "village": "AgriVillage",
+            "district": "Krishna",
+            "state": "Andhra Pradesh",
+            "pincode": "520001",
+            "addressType": "Business",
+            "landmark": "Near Grain Market",
+            "createdAt": "2025-09-19T11:48:13.739217",
+            "updatedAt": null,
+            "primary": null
+        },
+        "products": [],
+        "active": true
+    },
+    {
+        "vendorId": 3,
+        "businessName": "GreenHarvest Agro",
+        "businessType": "Distributor",
+        "registrationNumber": "REG123456",
+        "certifications": "Organic, FairTrade",
+        "gstNumber": "29ABCDE1234F1Z5",
+        "bankDetails": "SBI Bank, A/C: 1234567890, IFSC: SBIN0001234",
+        "warehouseFacilities": "Cold storage, dry storage",
+        "deliveryTieUps": "Local transporters",
+        "commonDetails": {
+            "commonId": 6,
+            "firstName": "vendor3",
+            "lastName": "vendor3",
+            "email": "vandor3@example.com",
+            "mobile": "9876543210",
+            "password": "1234",
+            "status": null,
+            "preferredLanguage": "English",
+            "createdAt": "2025-09-19T11:48:23.514415",
+            "updatedAt": "2025-09-19T11:48:23.514415",
+            "lastLogin": null,
+            "role": "ROLE_VENDOR",
+            "active": true,
+            "deleted": false
+        },
+        "address": {
+            "addressId": 6,
+            "line1": "456 Market Road",
+            "village": "AgriVillage",
+            "district": "Krishna",
+            "state": "Andhra Pradesh",
+            "pincode": "520001",
+            "addressType": "Business",
+            "landmark": "Near Grain Market",
+            "createdAt": "2025-09-19T11:48:23.536392",
+            "updatedAt": null,
+            "primary": null
+        },
+        "products": [],
+        "active": true
+    },
+    {
+        "vendorId": 4,
+        "businessName": "GreenHarvest Agro",
+        "businessType": "Distributor",
+        "registrationNumber": "REG123456",
+        "certifications": "Organic, FairTrade",
+        "gstNumber": "29ABCDE1234F1Z5",
+        "bankDetails": "SBI Bank, A/C: 1234567890, IFSC: SBIN0001234",
+        "warehouseFacilities": "Cold storage, dry storage",
+        "deliveryTieUps": "Local transporters",
+        "commonDetails": {
+            "commonId": 9,
+            "firstName": "vendor3",
+            "lastName": "vendor3",
+            "email": "vandor3@example.com",
+            "mobile": "9876543210",
+            "password": "1234",
+            "status": null,
+            "preferredLanguage": "English",
+            "createdAt": "2025-09-30T10:36:28.367819",
+            "updatedAt": "2025-09-30T10:36:28.368818",
+            "lastLogin": null,
+            "role": "ROLE_VENDOR",
+            "active": true,
+            "deleted": false
+        },
+        "address": {
+            "addressId": 9,
+            "line1": "456 Market Road",
+            "village": "AgriVillage",
+            "district": "Krishna",
+            "state": "Andhra Pradesh",
+            "pincode": "520001",
+            "addressType": "Business",
+            "landmark": "Near Grain Market",
+            "createdAt": "2025-09-30T10:36:28.382829",
+            "updatedAt": null,
+            "primary": null
+        },
+        "products": [],
+        "active": true
+    }
+]
+
+
+http://localhost:8080/vendor/selectVendorById/1 (GET)
+******************************************************
+
+{
+    "vendorId": 1,
+    "businessName": "GreenHarvest Agro",
+    "businessType": "Distributor",
+    "registrationNumber": "REG123456",
+    "certifications": "Organic, FairTrade",
+    "gstNumber": "29ABCDE1234F1Z5",
+    "bankDetails": "SBI Bank, A/C: 1234567890, IFSC: SBIN0001234",
+    "warehouseFacilities": "Cold storage, dry storage",
+    "deliveryTieUps": "Local transporters",
+    "commonDetails": {
+        "commonId": 4,
+        "firstName": "vendor1",
+        "lastName": "vendor1",
+        "email": "vandor1@example.com",
+        "mobile": "9876543210",
+        "password": "1234",
+        "status": null,
+        "preferredLanguage": "English",
+        "createdAt": "2025-09-19T11:48:02.128918",
+        "updatedAt": "2025-09-19T11:48:02.128918",
+        "lastLogin": null,
+        "role": "ROLE_VENDOR",
+        "active": true,
+        "deleted": false
+    },
+    "address": {
+        "addressId": 4,
+        "line1": "456 Market Road",
+        "village": "AgriVillage",
+        "district": "Krishna",
+        "state": "Andhra Pradesh",
+        "pincode": "520001",
+        "addressType": "Business",
+        "landmark": "Near Grain Market",
+        "createdAt": "2025-09-19T11:48:02.153078",
+        "updatedAt": null,
+        "primary": null
+    },
+    "products": [
+        {
+            "productId": 5,
+            "productName": "Organic Basmati Rice",
+            "description": "High-quality organic basmati rice sourced from local farms.",
+            "category": "Grains",
+            "price": 120.5,
+            "stock": 500,
+            "unit": "kg",
+            "discount": 10.0,
+            "skuCode": "RICE-ORG-001",
+            "imageUrl1": "https://example.com/images/rice1.jpg",
+            "imageUrl2": "https://example.com/images/rice2.jpg",
+            "imageUrl3": "https://example.com/images/rice3.jpg",
+            "status": "ACTIVE",
+            "createdAt": "2025-09-19T12:15:49.712468",
+            "updatedAt": "2025-09-19T12:15:49.712468",
+            "updatedById": 1,
+            "organic": null
+        }
+    ],
+    "active": true
+}
+
+======================= Product App's =======================
+
+http://localhost:8080/vendor/product/addProduct (POST)
+*******************************************************
+
 
 Input:-
     {
@@ -182,7 +447,8 @@ OutPut:-
       "status": "ACTIVE"
     }
 
-http://localhost:8080/vendor/product/selectAllProductByVendorId/1 (Get)
+http://localhost:8080/vendor/product/selectAllProductByVendorId/1 (GET)
+************************************************************************
 
 outPut :-
      [
@@ -226,7 +492,8 @@ outPut :-
          }
      ]
 
-http://localhost:8080/vendor/product/findAllProducts (Get)
+http://localhost:8080/vendor/product/findAllProducts (GET)
+**********************************************************
 
 OutPut:-
 

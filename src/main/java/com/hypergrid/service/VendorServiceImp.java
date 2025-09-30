@@ -11,6 +11,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
+import java.util.List;
 
 @Service
 public class VendorServiceImp implements VendorService
@@ -91,5 +92,28 @@ public class VendorServiceImp implements VendorService
             logger.error("Error occurred while registering vendor: {}", e.getMessage());
         }
         return null;
+    }
+
+    @Override
+    public Vendor getVendorById(Long vendorId) {
+
+        logger.info("Fetching vendor with ID: {}", vendorId);
+        try {
+            return vendorRepository.findById(vendorId).orElse(null);
+        } catch (Exception e) {
+            logger.error("Error fetching vendor with ID {}: {}", vendorId, e.getMessage());
+            return null;
+        }
+    }
+
+    @Override
+    public List<Vendor> getAllVendors() {
+        logger.info("Fetching all vendors");
+        try {
+            return vendorRepository.findAll();
+        } catch (Exception e) {
+            logger.error("Error fetching all vendors: {}", e.getMessage());
+            return null;
+        }
     }
 }
