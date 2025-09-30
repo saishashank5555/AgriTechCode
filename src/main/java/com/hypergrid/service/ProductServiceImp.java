@@ -50,7 +50,7 @@ public class ProductServiceImp implements ProductService {
            product.setStatus(req.getStatus());
            product.setCreatedAt(LocalDateTime.now());
            product.setUpdatedAt(LocalDateTime.now());
-//        product.setVendor(vendor);
+           product.setVendor(vendor);
            product.setUpdatedById(req.getVendorId());
            Product save = productRepository.save(product);
            logger.info("Product saved successfully: {}", save);
