@@ -1,5 +1,6 @@
-http://localhost:8080/admin/adminRegister postApi
+http://localhost:8080/admin/adminRegister (postApi)
 
+input:-
   {
     "firstName": "admin3",
     "lastName": "admin3",
@@ -22,4 +23,291 @@ http://localhost:8080/admin/adminRegister postApi
     "department": "Operations",
     "region": "Telangana"
   }
+ OutPut:-
+    {
+        "adminId": 5,
+        "assignedRegion": "South Zone",
+        "accessLevel": "HIGH",
+        "permissions": "READ,WRITE,DELETE",
+        "department": "Operations",
+        "region": "Telangana",
+        "status": "ACTIVE",
+        "commonDetails": {
+            "commonId": 8,
+            "firstName": "admin4",
+            "lastName": "admin4",
+            "email": "admin4@example.com",
+            "mobile": "9876543210",
+            "password": "1234",
+            "status": "ACTIVE",
+            "preferredLanguage": "English",
+            "createdAt": "2025-09-30T10:33:21.7784737",
+            "updatedAt": "2025-09-30T10:33:21.7784737",
+            "lastLogin": null,
+            "role": "ROLE_ADMIN",
+            "active": true,
+            "deleted": false
+        },
+        "address": {
+            "addressId": 8,
+            "line1": "123 Main Street",
+            "village": "GreenVillage",
+            "district": "warangal",
+            "state": "Telangana",
+            "pincode": "500001",
+            "addressType": "Office",
+            "landmark": "Near City Center Mall",
+            "createdAt": "2025-09-30T10:33:21.9003693",
+            "updatedAt": "2025-09-30T10:33:21.9003693",
+            "primary": true
+        }
+    }
 
+
+ Vendor Api's
+
+ http://localhost:8080/vendor/register  (post)
+
+ input:-
+
+ {
+   "firstName": "vendor3",
+   "lastName": "vendor3",
+   "email": "vandor3@example.com",
+   "mobile": "9876543210",
+   "password": "1234",
+   "preferredLanguage": "English",
+   "role": "ROLE_VENDOR",
+   "line1": "456 Market Road",
+   "village": "AgriVillage",
+   "district": "Krishna",
+   "state": "Andhra Pradesh",
+   "pincode": "520001",
+   "isPrimary": true,
+   "addressType": "Business",
+   "landmark": "Near Grain Market",
+   "businessName": "GreenHarvest Agro",
+   "businessType": "Distributor",
+   "registrationNumber": "REG123456",
+   "certifications": "Organic, FairTrade",
+   "gstNumber": "29ABCDE1234F1Z5",
+   "bankDetails": "SBI Bank, A/C: 1234567890, IFSC: SBIN0001234",
+   "warehouseFacilities": "Cold storage, dry storage",
+   "deliveryTieUps": "Local transporters",
+   "isActive": true
+ }
+
+outPut:-
+
+{
+    "vendorId": 4,
+    "businessName": "GreenHarvest Agro",
+    "businessType": "Distributor",
+    "registrationNumber": "REG123456",
+    "certifications": "Organic, FairTrade",
+    "gstNumber": "29ABCDE1234F1Z5",
+    "bankDetails": "SBI Bank, A/C: 1234567890, IFSC: SBIN0001234",
+    "warehouseFacilities": "Cold storage, dry storage",
+    "deliveryTieUps": "Local transporters",
+    "commonDetails": {
+        "commonId": 9,
+        "firstName": "vendor3",
+        "lastName": "vendor3",
+        "email": "vandor3@example.com",
+        "mobile": "9876543210",
+        "password": "1234",
+        "status": null,
+        "preferredLanguage": "English",
+        "createdAt": "2025-09-30T10:36:28.3678188",
+        "updatedAt": "2025-09-30T10:36:28.3688183",
+        "lastLogin": null,
+        "role": "ROLE_VENDOR",
+        "active": true,
+        "deleted": false
+    },
+    "address": {
+        "addressId": 9,
+        "line1": "456 Market Road",
+        "village": "AgriVillage",
+        "district": "Krishna",
+        "state": "Andhra Pradesh",
+        "pincode": "520001",
+        "addressType": "Business",
+        "landmark": "Near Grain Market",
+        "createdAt": "2025-09-30T10:36:28.3828291",
+        "updatedAt": null,
+        "primary": null
+    },
+    "products": [],
+    "active": true
+}
+
+Product App's
+
+http://localhost:8080/vendor/product/addProduct (Post)
+
+Input:-
+    {
+      "vendorId": 1,
+      "productName": "Organic Basmati Rice",
+      "description": "High-quality organic basmati rice sourced from local farms.",
+      "category": "Grains",
+      "price": 120.50,
+      "stock": 500,
+      "unit": "kg",
+      "discount": 10.0,
+      "skuCode": "RICE-ORG-001",
+      "isOrganic": true,
+      "imageUrl1": "https://example.com/images/rice1.jpg",
+      "imageUrl2": "https://example.com/images/rice2.jpg",
+      "imageUrl3": "https://example.com/images/rice3.jpg",
+      "status": "ACTIVE"
+    }
+
+OutPut:-
+    {
+      "vendorId": 1,
+      "productName": "Organic Basmati Rice",
+      "description": "High-quality organic basmati rice sourced from local farms.",
+      "category": "Grains",
+      "price": 120.50,
+      "stock": 500,
+      "unit": "kg",
+      "discount": 10.0,
+      "skuCode": "RICE-ORG-001",
+      "isOrganic": true,
+      "imageUrl1": "https://example.com/images/rice1.jpg",
+      "imageUrl2": "https://example.com/images/rice2.jpg",
+      "imageUrl3": "https://example.com/images/rice3.jpg",
+      "status": "ACTIVE"
+    }
+
+    outPut:-
+
+    {
+        "productId": 7,
+        "productName": "Organic Basmati Rice",
+        "description": "High-quality organic basmati rice sourced from local farms.",
+        "category": "Grains",
+        "price": 120.5,
+        "stock": 500,
+        "unit": "kg",
+        "discount": 10.0,
+        "skuCode": "RICE-ORG-001",
+        "imageUrl1": "https://example.com/images/rice1.jpg",
+        "imageUrl2": "https://example.com/images/rice2.jpg",
+        "imageUrl3": "https://example.com/images/rice3.jpg",
+        "status": "ACTIVE",
+        "createdAt": "2025-09-30T10:40:53.8986792",
+        "updatedAt": "2025-09-30T10:40:53.8986792",
+        "updatedById": 1,
+        "organic": null
+    }
+
+http://localhost:8080/vendor/product/selectAllProductByVendorId/1 (Get)
+
+outPut :-
+     [
+         {
+             "productId": 5,
+             "productName": "Organic Basmati Rice",
+             "description": "High-quality organic basmati rice sourced from local farms.",
+             "category": "Grains",
+             "price": 120.5,
+             "stock": 500,
+             "unit": "kg",
+             "discount": 10.0,
+             "skuCode": "RICE-ORG-001",
+             "imageUrl1": "https://example.com/images/rice1.jpg",
+             "imageUrl2": "https://example.com/images/rice2.jpg",
+             "imageUrl3": "https://example.com/images/rice3.jpg",
+             "status": "ACTIVE",
+             "createdAt": "2025-09-19T12:15:49.712468",
+             "updatedAt": "2025-09-19T12:15:49.712468",
+             "updatedById": 1,
+             "organic": null
+         },
+         {
+             "productId": 7,
+             "productName": "Organic Basmati Rice",
+             "description": "High-quality organic basmati rice sourced from local farms.",
+             "category": "Grains",
+             "price": 120.5,
+             "stock": 500,
+             "unit": "kg",
+             "discount": 10.0,
+             "skuCode": "RICE-ORG-001",
+             "imageUrl1": "https://example.com/images/rice1.jpg",
+             "imageUrl2": "https://example.com/images/rice2.jpg",
+             "imageUrl3": "https://example.com/images/rice3.jpg",
+             "status": "ACTIVE",
+             "createdAt": "2025-09-30T10:40:53.898679",
+             "updatedAt": "2025-09-30T10:40:53.898679",
+             "updatedById": 1,
+             "organic": null
+         }
+     ]
+
+http://localhost:8080/vendor/product/findAllProducts (Get)
+
+OutPut:-
+
+    [
+        {
+            "productId": 5,
+            "productName": "Organic Basmati Rice",
+            "description": "High-quality organic basmati rice sourced from local farms.",
+            "category": "Grains",
+            "price": 120.5,
+            "stock": 500,
+            "unit": "kg",
+            "discount": 10.0,
+            "skuCode": "RICE-ORG-001",
+            "imageUrl1": "https://example.com/images/rice1.jpg",
+            "imageUrl2": "https://example.com/images/rice2.jpg",
+            "imageUrl3": "https://example.com/images/rice3.jpg",
+            "status": "ACTIVE",
+            "createdAt": "2025-09-19T12:15:49.712468",
+            "updatedAt": "2025-09-19T12:15:49.712468",
+            "updatedById": 1,
+            "organic": null
+        },
+        {
+            "productId": 6,
+            "productName": "Organic Basmati Rice",
+            "description": "High-quality organic basmati rice sourced from local farms.",
+            "category": "Grains",
+            "price": 120.5,
+            "stock": 500,
+            "unit": "kg",
+            "discount": 10.0,
+            "skuCode": "RICE-ORG-001",
+            "imageUrl1": "https://example.com/images/rice1.jpg",
+            "imageUrl2": "https://example.com/images/rice2.jpg",
+            "imageUrl3": "https://example.com/images/rice3.jpg",
+            "status": "ACTIVE",
+            "createdAt": "2025-09-19T12:17:42.424331",
+            "updatedAt": "2025-09-19T12:17:42.424331",
+            "updatedById": 2,
+            "organic": null
+        },
+        {
+            "productId": 7,
+            "productName": "Organic Basmati Rice",
+            "description": "High-quality organic basmati rice sourced from local farms.",
+            "category": "Grains",
+            "price": 120.5,
+            "stock": 500,
+            "unit": "kg",
+            "discount": 10.0,
+            "skuCode": "RICE-ORG-001",
+            "imageUrl1": "https://example.com/images/rice1.jpg",
+            "imageUrl2": "https://example.com/images/rice2.jpg",
+            "imageUrl3": "https://example.com/images/rice3.jpg",
+            "status": "ACTIVE",
+            "createdAt": "2025-09-30T10:40:53.898679",
+            "updatedAt": "2025-09-30T10:40:53.898679",
+            "updatedById": 1,
+            "organic": null
+        }
+    ]
