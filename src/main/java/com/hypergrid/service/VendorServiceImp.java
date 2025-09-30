@@ -5,6 +5,8 @@ import com.hypergrid.model.Address;
 import com.hypergrid.model.CommonDetails;
 import com.hypergrid.model.Vendor;
 import com.hypergrid.repository.*;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -17,7 +19,6 @@ public class VendorServiceImp implements VendorService
     @Autowired
     private CommonDetailsRepository commonDetailsRepository;
 
-
     @Autowired
     private AddressRepository addressRepository;
 
@@ -27,58 +28,68 @@ public class VendorServiceImp implements VendorService
     @Autowired
     private ProductRepository productRepository;
 
+   private final static Logger logger = LoggerFactory.getLogger(VendorServiceImp.class);
+
     @Override
     public Vendor registerVendor(VendorRegisterRequest vendorRegisterRequest) {
 
-        // -------- 1. Create CommonDetails --------
-        CommonDetails common = new CommonDetails();
-        common.setFirstName(vendorRegisterRequest.getFirstName());
-        common.setLastName(vendorRegisterRequest.getLastName());
-        common.setEmail(vendorRegisterRequest.getEmail());
-        common.setMobile(vendorRegisterRequest.getMobile());
-        common.setPassword(vendorRegisterRequest.getPassword()); // (encrypt later)
-        common.setPreferredLanguage(vendorRegisterRequest.getPreferredLanguage());
-        common.setRole(vendorRegisterRequest.getRole());
-        common.setActive(true);
-        common.setCreatedAt(LocalDateTime.now());
-        common.setUpdatedAt(LocalDateTime.now());
-        common.setDeleted(false);
+        logger.info("Received request to register vendor: {}", vendorRegisterRequest);
 
-        CommonDetails savedCommon = commonDetailsRepository.save(common);
 
-        // -------- 2. Create Address --------
-        Address address = new Address();
-        address.setLine1(vendorRegisterRequest.getLine1());
-        address.setVillage(vendorRegisterRequest.getVillage());
-        address.setDistrict(vendorRegisterRequest.getDistrict());
-        address.setState(vendorRegisterRequest.getState());
-        address.setPincode(vendorRegisterRequest.getPincode());
-        address.setPrimary(vendorRegisterRequest.getPrimary());
-        address.setAddressType(vendorRegisterRequest.getAddressType());
-        address.setLandmark(vendorRegisterRequest.getLandmark());
-        address.setCreatedAt(LocalDateTime.now());
-        //address.setCommon(savedCommon);
+        try {
+            // -------- 1. Create CommonDetails --------
+            CommonDetails common = new CommonDetails();
+            common.setFirstName(vendorRegisterRequest.getFirstName());
+            common.setLastName(vendorRegisterRequest.getLastName());
+            common.setEmail(vendorRegisterRequest.getEmail());
+            common.setMobile(vendorRegisterRequest.getMobile());
+            common.setPassword(vendorRegisterRequest.getPassword()); // (encrypt later)
+            common.setPreferredLanguage(vendorRegisterRequest.getPreferredLanguage());
+            common.setRole(vendorRegisterRequest.getRole());
+            common.setActive(true);
+            common.setCreatedAt(LocalDateTime.now());
+            common.setUpdatedAt(LocalDateTime.now());
+            common.setDeleted(false);
 
-        Address savedAddress = addressRepository.save(address);
+            CommonDetails savedCommon = commonDetailsRepository.save(common);
 
-        // -------- 3. Create Vendor --------
-        Vendor vendor = new Vendor();
-        vendor.setBusinessName(vendorRegisterRequest.getBusinessName());
-        vendor.setBusinessType(vendorRegisterRequest.getBusinessType());
-        vendor.setRegistrationNumber(vendorRegisterRequest.getRegistrationNumber());
-        vendor.setCertifications(vendorRegisterRequest.getCertifications());
-        vendor.setGstNumber(vendorRegisterRequest.getGstNumber());
-        vendor.setBankDetails(vendorRegisterRequest.getBankDetails());
-        vendor.setWarehouseFacilities(vendorRegisterRequest.getWarehouseFacilities());
-        vendor.setDeliveryTieUps(vendorRegisterRequest.getDeliveryTieUps());
-        vendor.setActive(vendorRegisterRequest.getActive() != null ? vendorRegisterRequest.getActive() : true);
+            // -------- 2. Create Address --------
+            Address address = new Address();
+            address.setLine1(vendorRegisterRequest.getLine1());
+            address.setVillage(vendorRegisterRequest.getVillage());
+            address.setDistrict(vendorRegisterRequest.getDistrict());
+            address.setState(vendorRegisterRequest.getState());
+            address.setPincode(vendorRegisterRequest.getPincode());
+            address.setPrimary(vendorRegisterRequest.getPrimary());
+            address.setAddressType(vendorRegisterRequest.getAddressType());
+            address.setLandmark(vendorRegisterRequest.getLandmark());
+            address.setCreatedAt(LocalDateTime.now());
+            //address.setCommon(savedCommon);
 
-        vendor.setCommonDetails(savedCommon);
-        vendor.setAddress(savedAddress);
+            Address savedAddress = addressRepository.save(address);
 
-        Vendor savedVendor = vendorRepository.save(vendor);
+            // -------- 3. Create Vendor --------
+            Vendor vendor = new Vendor();
+            vendor.setBusinessName(vendorRegisterRequest.getBusinessName());
+            vendor.setBusinessType(vendorRegisterRequest.getBusinessType());
+            vendor.setRegistrationNumber(vendorRegisterRequest.getRegistrationNumber());
+            vendor.setCertifications(vendorRegisterRequest.getCertifications());
+            vendor.setGstNumber(vendorRegisterRequest.getGstNumber());
+            vendor.setBankDetails(vendorRegisterRequest.getBankDetails());
+            vendor.setWarehouseFacilities(vendorRegisterRequest.getWarehouseFacilities());
+            vendor.setDeliveryTieUps(vendorRegisterRequest.getDeliveryTieUps());
+            vendor.setActive(vendorRegisterRequest.getActive() != null ? vendorRegisterRequest.getActive() : true);
 
-        return savedVendor;
+            vendor.setCommonDetails(savedCommon);
+            vendor.setAddress(savedAddress);
+
+            Vendor savedVendor = vendorRepository.save(vendor);
+
+            logger.info("Vendor registered successfully: {}", savedVendor);
+            return savedVendor;
+        } catch (Exception e) {
+            logger.error("Error occurred while registering vendor: {}", e.getMessage());
+        }
+        return null;
     }
-
 }

@@ -182,28 +182,6 @@ OutPut:-
       "status": "ACTIVE"
     }
 
-    outPut:-
-
-    {
-        "productId": 7,
-        "productName": "Organic Basmati Rice",
-        "description": "High-quality organic basmati rice sourced from local farms.",
-        "category": "Grains",
-        "price": 120.5,
-        "stock": 500,
-        "unit": "kg",
-        "discount": 10.0,
-        "skuCode": "RICE-ORG-001",
-        "imageUrl1": "https://example.com/images/rice1.jpg",
-        "imageUrl2": "https://example.com/images/rice2.jpg",
-        "imageUrl3": "https://example.com/images/rice3.jpg",
-        "status": "ACTIVE",
-        "createdAt": "2025-09-30T10:40:53.8986792",
-        "updatedAt": "2025-09-30T10:40:53.8986792",
-        "updatedById": 1,
-        "organic": null
-    }
-
 http://localhost:8080/vendor/product/selectAllProductByVendorId/1 (Get)
 
 outPut :-
